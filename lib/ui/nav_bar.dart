@@ -1,17 +1,24 @@
 import 'package:flutter/material.dart';
+import 'theme.dart';
 
 class CurvedNavBar extends StatelessWidget {
   final int index;
   final ValueChanged<int> onTap;
   const CurvedNavBar({super.key, required this.index, required this.onTap});
 
-  static const _icons = [
-    Icons.home_rounded,
-    Icons.search_rounded,
-    Icons.favorite_rounded,
-    Icons.chat_bubble_outline_rounded,
+  static const _icons = <IconData>[
+    Icons.favorite_border_rounded,
+    Icons.groups_outlined,
+    Icons.add_rounded,
+    Icons.play_circle_outline_rounded,
     Icons.person_outline_rounded,
   ];
+
+  Widget _tabIcon(int i) {
+    final icon = Icon(_icons[i],
+        size: 26, color: i == index ? Colors.white : AppColors.muted);
+    return i == 4 ? Badge(label: const Text('3'), child: icon) : icon;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -42,11 +49,7 @@ class CurvedNavBar extends StatelessWidget {
                       : GestureDetector(
                           behavior: HitTestBehavior.opaque,
                           onTap: () => onTap(i),
-                          child: Icon(_icons[i],
-                              size: 26,
-                              color: i == index
-                                  ? Colors.white
-                                  : const Color(0xFFC9AEF0)),
+                          child: Center(child: _tabIcon(i)),
                         ),
                 ),
             ]),
@@ -67,7 +70,7 @@ class CurvedNavBar extends StatelessWidget {
                     end: Alignment.bottomRight,
                   ),
                 ),
-                child: const Icon(Icons.favorite, color: Colors.white, size: 28),
+                child: const Icon(Icons.add_rounded, color: Colors.white, size: 34),
               ),
             ),
           ),
@@ -102,7 +105,7 @@ class _BarPainter extends CustomPainter {
           topRight: const Radius.circular(22)));
     var shape = Path.combine(PathOperation.difference, bar, _notch(unit * 2.5, 46, 32));
     shape = Path.combine(PathOperation.difference, shape, _notch(unit * (pos + 0.5), 36, 16));
-    canvas.drawPath(shape, Paint()..color = const Color(0xFF2B1042));
+    canvas.drawPath(shape, Paint()..color = AppColors.bar);
   }
 
   @override
