@@ -3,6 +3,8 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+permissions:
+  contents: write
 concurrency:
   group: build-${{ github.ref }}
   cancel-in-progress: true
@@ -30,3 +32,9 @@ jobs:
           path: build/app/outputs/flutter-apk/app-debug.apk
           retention-days: 3
           compression-level: 0
+      - name: publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest --cleanup-tag -y || true
+          gh release create latest build/app/outputs/flutter-apk/app-debug.apk --title "Edronel latest" --notes "Debug build" --prerelease
