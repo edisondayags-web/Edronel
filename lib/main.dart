@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'ui/discover_screen.dart';
 import 'ui/nav_bar.dart';
 import 'ui/theme.dart';
 
@@ -49,15 +50,17 @@ class _ShellState extends State<Shell> {
       child: Scaffold(
         backgroundColor: Colors.transparent,
         extendBody: true,
-        body: SafeArea(
-          child: Center(
-            child: Text(_titles[_i]!,
-                style: const TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.w500,
-                    color: AppColors.pink)),
-          ),
-        ),
+        body: _i == 0
+            ? const DiscoverScreen()
+            : SafeArea(
+                child: Center(
+                  child: Text(_titles[_i]!,
+                      style: const TextStyle(
+                          fontSize: 24,
+                          fontWeight: FontWeight.w500,
+                          color: AppColors.pink)),
+                ),
+              ),
         bottomNavigationBar: CurvedNavBar(index: _i, onTap: _tap),
       ),
     );
