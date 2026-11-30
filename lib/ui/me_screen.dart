@@ -1,0 +1,163 @@
+import 'package:flutter/material.dart';
+import 'theme.dart';
+
+class MeScreen extends StatelessWidget {
+  const MeScreen({super.key});
+
+  Widget _pill(String t) => Container(
+        margin: const EdgeInsets.symmetric(horizontal: 4),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+        decoration: BoxDecoration(
+            color: Colors.white.withValues(alpha: 0.1),
+            borderRadius: BorderRadius.circular(18)),
+        child: Text(t,
+            style: const TextStyle(fontSize: 14, color: AppColors.text)),
+      );
+
+  Widget _stat(String label) => Expanded(
+        child: Column(children: [
+          const Text('0',
+              style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.text)),
+          const SizedBox(height: 2),
+          Text(label,
+              style: const TextStyle(fontSize: 14, color: AppColors.muted)),
+        ]),
+      );
+
+  Widget _wallet(String title, String value, Color bg, Color fg, IconData icon) =>
+      Expanded(
+        child: Container(
+          height: 90,
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+              color: bg, borderRadius: BorderRadius.circular(20)),
+          child: Row(children: [
+            Expanded(
+              child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(title,
+                        style: TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w600,
+                            color: fg)),
+                    const SizedBox(height: 6),
+                    Text(value,
+                        style: const TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.text)),
+                  ]),
+            ),
+            Icon(icon, size: 36, color: fg),
+          ]),
+        ),
+      );
+
+  Widget _row(IconData icon, String title,
+          {String? trailing, bool dot = false, int? badge}) =>
+      InkWell(
+        onTap: () {},
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+          child: Row(children: [
+            Icon(icon, color: AppColors.pink, size: 26),
+            const SizedBox(width: 18),
+            Expanded(
+                child: Text(title,
+                    style: const TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.text))),
+            if (trailing != null)
+              Text(trailing,
+                  style:
+                      const TextStyle(fontSize: 14, color: AppColors.muted)),
+            if (dot)
+              Container(
+                  margin: const EdgeInsets.only(left: 8),
+                  width: 8,
+                  height: 8,
+                  decoration: const BoxDecoration(
+                      color: Color(0xFFFF4D6A), shape: BoxShape.circle)),
+            if (badge != null)
+              Container(
+                  margin: const EdgeInsets.only(left: 8),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                  decoration: BoxDecoration(
+                      color: const Color(0xFFFF4D6A),
+                      borderRadius: BorderRadius.circular(10)),
+                  child: Text('$badge',
+                      style: const TextStyle(
+                          fontSize: 12, color: Colors.white))),
+            const SizedBox(width: 6),
+            const Icon(Icons.chevron_right_rounded, color: AppColors.muted),
+          ]),
+        ),
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      bottom: false,
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.only(bottom: 120),
+        child: Column(children: [
+          const SizedBox(height: 24),
+          Container(
+            width: 104,
+            height: 104,
+            decoration: const BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: LinearGradient(
+                    colors: [Color(0xFFFF5CA8), Color(0xFF7B2FF7)])),
+            child: const Icon(Icons.person_rounded,
+                size: 60, color: Colors.white),
+          ),
+          const SizedBox(height: 14),
+          const Text('EdronelUser',
+              style: TextStyle(
+                  fontSize: 24,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.text)),
+          const SizedBox(height: 12),
+          Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+            _pill('Philippines'),
+            _pill('Filipino · English'),
+          ]),
+          const SizedBox(height: 18),
+          Row(children: [
+            _stat('Friends'),
+            _stat('Following'),
+            _stat('Followers'),
+          ]),
+          const SizedBox(height: 20),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Row(children: [
+              _wallet('My Diamonds', '0', const Color(0x33B620E0),
+                  const Color(0xFFD9A6FF), Icons.diamond_outlined),
+              const SizedBox(width: 12),
+              _wallet('My Beans', '1,000', const Color(0x33FFB020),
+                  const Color(0xFFFFC857), Icons.circle_outlined),
+            ]),
+          ),
+          const SizedBox(height: 10),
+          _row(Icons.chat_bubble_rounded, 'Messages', badge: 3),
+          _row(Icons.workspace_premium_rounded, 'My Level', trailing: 'Lv0'),
+          _row(Icons.card_giftcard_rounded, 'My Invitation',
+              trailing: 'Get Rewards', dot: true),
+          _row(Icons.waving_hand_rounded, 'My Greeting Words', dot: true),
+          _row(Icons.task_alt_rounded, 'My Tasks', trailing: '100'),
+          _row(Icons.account_circle_rounded, 'My Profile', dot: true),
+          _row(Icons.settings_rounded, 'Settings'),
+        ]),
+      ),
+    );
+  }
+}

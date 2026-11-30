@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'ui/discover_screen.dart';
+import 'ui/for_you_screen.dart';
+import 'ui/me_screen.dart';
 import 'ui/nav_bar.dart';
+import 'ui/party_screen.dart';
+import 'ui/random_chat_dialog.dart';
 import 'ui/theme.dart';
 
 void main() => runApp(const EdronelApp());
@@ -32,16 +36,26 @@ class Shell extends StatefulWidget {
 
 class _ShellState extends State<Shell> {
   int _i = 0;
-  static const _titles = {0: 'Discover', 1: 'Party', 3: 'For You', 4: 'Me'};
 
   void _tap(int i) {
     if (i == 2) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-          content: Text('Random Chat: coming soon'),
-          duration: Duration(seconds: 1)));
+      showRandomChat(context);
       return;
     }
     setState(() => _i = i);
+  }
+
+  Widget _body() {
+    switch (_i) {
+      case 0:
+        return const DiscoverScreen();
+      case 1:
+        return const PartyScreen();
+      case 3:
+        return const ForYouScreen();
+      default:
+        return const MeScreen();
+    }
   }
 
   @override
@@ -50,17 +64,10 @@ class _ShellState extends State<Shell> {
       child: Scaffold(
         backgroundColor: Colors.transparent,
         extendBody: true,
-        body: _i == 0
-            ? const DiscoverScreen()
-            : SafeArea(
-                child: Center(
-                  child: Text(_titles[_i]!,
-                      style: const TextStyle(
-                          fontSize: 24,
-                          fontWeight: FontWeight.w500,
-                          color: AppColors.pink)),
-                ),
-              ),
+        body: AnimatedSwitcher(
+          duration: const Duration(milliseconds: 220),
+          child: KeyedSubtree(key: ValueKey(_i), child: _body()),
+        ),
         bottomNavigationBar: CurvedNavBar(index: _i, onTap: _tap),
       ),
     );
