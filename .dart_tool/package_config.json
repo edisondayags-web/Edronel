@@ -74,6 +74,12 @@
       "languageVersion": "3.13"
     },
     {
+      "name": "flutter_web_plugins",
+      "rootUri": "file:///opt/hostedtoolcache/flutter/stable-3.50.1-x64/flutter/packages/flutter_web_plugins",
+      "packageUri": "lib/",
+      "languageVersion": "3.13"
+    },
+    {
       "name": "intl",
       "rootUri": "file:///home/runner/.pub-cache/hosted/pub.dev/intl-0.20.3",
       "packageUri": "lib/",
@@ -123,7 +129,7 @@
     },
     {
       "name": "material_ui",
-      "rootUri": "file:///home/runner/.pub-cache/hosted/pub.dev/material_ui-1.11.1",
+      "rootUri": "file:///home/runner/.pub-cache/hosted/pub.dev/material_ui-1.12.0",
       "packageUri": "lib/",
       "languageVersion": "3.13"
     },
@@ -138,6 +144,48 @@
       "rootUri": "file:///home/runner/.pub-cache/hosted/pub.dev/path-1.9.1",
       "packageUri": "lib/",
       "languageVersion": "3.4"
+    },
+    {
+      "name": "permission_handler",
+      "rootUri": "file:///home/runner/.pub-cache/hosted/pub.dev/permission_handler-12.0.3",
+      "packageUri": "lib/",
+      "languageVersion": "3.5"
+    },
+    {
+      "name": "permission_handler_android",
+      "rootUri": "file:///home/runner/.pub-cache/hosted/pub.dev/permission_handler_android-13.0.1",
+      "packageUri": "lib/",
+      "languageVersion": "3.5"
+    },
+    {
+      "name": "permission_handler_apple",
+      "rootUri": "file:///home/runner/.pub-cache/hosted/pub.dev/permission_handler_apple-9.6.5",
+      "packageUri": "lib/",
+      "languageVersion": "3.6"
+    },
+    {
+      "name": "permission_handler_html",
+      "rootUri": "file:///home/runner/.pub-cache/hosted/pub.dev/permission_handler_html-0.1.4+1",
+      "packageUri": "lib/",
+      "languageVersion": "3.5"
+    },
+    {
+      "name": "permission_handler_platform_interface",
+      "rootUri": "file:///home/runner/.pub-cache/hosted/pub.dev/permission_handler_platform_interface-4.5.0",
+      "packageUri": "lib/",
+      "languageVersion": "3.12"
+    },
+    {
+      "name": "permission_handler_windows",
+      "rootUri": "file:///home/runner/.pub-cache/hosted/pub.dev/permission_handler_windows-0.2.4",
+      "packageUri": "lib/",
+      "languageVersion": "3.6"
+    },
+    {
+      "name": "plugin_platform_interface",
+      "rootUri": "file:///home/runner/.pub-cache/hosted/pub.dev/plugin_platform_interface-2.1.8",
+      "packageUri": "lib/",
+      "languageVersion": "3.0"
     },
     {
       "name": "sky_engine",
@@ -192,6 +240,18 @@
       "rootUri": "file:///home/runner/.pub-cache/hosted/pub.dev/vm_service-15.4.0",
       "packageUri": "lib/",
       "languageVersion": "3.5"
+    },
+    {
+      "name": "web",
+      "rootUri": "file:///home/runner/.pub-cache/hosted/pub.dev/web-1.1.2",
+      "packageUri": "lib/",
+      "languageVersion": "3.13"
+    },
+    {
+      "name": "yaml",
+      "rootUri": "file:///home/runner/.pub-cache/hosted/pub.dev/yaml-3.1.4",
+      "packageUri": "lib/",
+      "languageVersion": "3.4"
     },
     {
       "name": "edronel",
