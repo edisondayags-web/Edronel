@@ -1,3 +1,6 @@
+import 'tasks_screen.dart';
+import 'profile_screen.dart';
+import 'settings_screen.dart';
 import 'package:flutter/material.dart';
 import 'theme.dart';
 import 'greeting_screen.dart';
@@ -65,7 +68,7 @@ class MeScreen extends StatelessWidget {
   Widget _row(BuildContext context, IconData icon, String title,
           {String? trailing, bool dot = false, int? badge}) =>
       InkWell(
-        onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => title == 'Messages' ? const MessagesScreen() : title == 'My Level' ? const LevelScreen() : title == 'My Invitation' ? const InvitationScreen() : title == 'My Greeting Words' ? const GreetingScreen() : _SimplePage(title))),
+        onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => title == 'Messages' ? const MessagesScreen() : title == 'My Level' ? const LevelScreen() : title == 'My Invitation' ? const InvitationScreen() : title == 'My Greeting Words' ? const GreetingScreen() : title == 'My Tasks' ? const TasksScreen() : title == 'My Profile' ? const ProfileScreen() : title == 'Settings' ? const SettingsScreen() : _SimplePage(title))),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
           child: Row(children: [
