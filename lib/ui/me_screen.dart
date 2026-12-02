@@ -30,8 +30,8 @@ class MeScreen extends StatelessWidget {
   Widget _wallet(String title, String value, Color bg, Color fg, IconData icon) =>
       Expanded(
         child: Container(
-          height: 90,
-          padding: const EdgeInsets.all(16),
+          height: 100,
+          padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
               color: bg, borderRadius: BorderRadius.circular(20)),
           child: Row(children: [
@@ -42,7 +42,7 @@ class MeScreen extends StatelessWidget {
                   children: [
                     Text(title,
                         style: TextStyle(
-                            fontSize: 15,
+                            fontSize: 13,
                             fontWeight: FontWeight.w600,
                             color: fg)),
                     const SizedBox(height: 6),
@@ -53,15 +53,15 @@ class MeScreen extends StatelessWidget {
                             color: AppColors.text)),
                   ]),
             ),
-            Icon(icon, size: 36, color: fg),
+            Icon(icon, size: 30, color: fg),
           ]),
         ),
       );
 
-  Widget _row(IconData icon, String title,
+  Widget _row(BuildContext context, IconData icon, String title,
           {String? trailing, bool dot = false, int? badge}) =>
       InkWell(
-        onTap: () {},
+        onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => _SimplePage(title))),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
           child: Row(children: [
@@ -148,15 +148,37 @@ class MeScreen extends StatelessWidget {
             ]),
           ),
           const SizedBox(height: 10),
-          _row(Icons.chat_bubble_rounded, 'Messages', badge: 3),
-          _row(Icons.workspace_premium_rounded, 'My Level', trailing: 'Lv0'),
-          _row(Icons.card_giftcard_rounded, 'My Invitation',
+          _row(context, Icons.chat_bubble_rounded, 'Messages', badge: 3),
+          _row(context, Icons.workspace_premium_rounded, 'My Level', trailing: 'Lv0'),
+          _row(context, Icons.card_giftcard_rounded, 'My Invitation',
               trailing: 'Get Rewards', dot: true),
-          _row(Icons.waving_hand_rounded, 'My Greeting Words', dot: true),
-          _row(Icons.task_alt_rounded, 'My Tasks', trailing: '100'),
-          _row(Icons.account_circle_rounded, 'My Profile', dot: true),
-          _row(Icons.settings_rounded, 'Settings'),
+          _row(context, Icons.waving_hand_rounded, 'My Greeting Words', dot: true),
+          _row(context, Icons.task_alt_rounded, 'My Tasks', trailing: '100'),
+          _row(context, Icons.account_circle_rounded, 'My Profile', dot: true),
+          _row(context, Icons.settings_rounded, 'Settings'),
         ]),
+      ),
+    );
+  }
+}
+
+class _SimplePage extends StatelessWidget {
+  final String title;
+  const _SimplePage(this.title);
+  @override
+  Widget build(BuildContext context) {
+    return AppBackdrop(
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        appBar: AppBar(
+          backgroundColor: Colors.transparent,
+          elevation: 0,
+          title: Text(title),
+        ),
+        body: Center(
+          child: Text(title,
+              style: const TextStyle(fontSize: 22, color: AppColors.text)),
+        ),
       ),
     );
   }
