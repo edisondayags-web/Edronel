@@ -7,18 +7,32 @@ import 'greeting_screen.dart';
 import 'invitation_screen.dart';
 import 'level_screen.dart';
 import 'messages_screen.dart';
+import 'edit_profile_screens.dart';
 
 class MeScreen extends StatelessWidget {
   const MeScreen({super.key});
 
-  Widget _pill(String t) => Container(
-        margin: const EdgeInsets.symmetric(horizontal: 4),
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-        decoration: BoxDecoration(
-            color: Colors.white.withValues(alpha: 0.1),
-            borderRadius: BorderRadius.circular(18)),
-        child: Text(t,
-            style: const TextStyle(fontSize: 14, color: AppColors.text)),
+  void _go(BuildContext c, Widget p) =>
+      Navigator.of(c).push(MaterialPageRoute(builder: (_) => p));
+
+  Widget _pill(String t, VoidCallback onTap) => Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 4),
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            borderRadius: BorderRadius.circular(18),
+            onTap: onTap,
+            child: Ink(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+              decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(18)),
+              child: Text(t,
+                  style:
+                      const TextStyle(fontSize: 14, color: AppColors.text)),
+            ),
+          ),
+        ),
       );
 
   Widget _stat(String label) => Expanded(
@@ -127,16 +141,41 @@ class MeScreen extends StatelessWidget {
                 size: 60, color: Colors.white),
           ),
           const SizedBox(height: 14),
-          const Text('EdronelUser',
-              style: TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.text)),
+          ValueListenableBuilder<String>(
+            valueListenable: ProfileState.username,
+            builder: (context, name, _) => Material(
+              color: Colors.transparent,
+              child: InkWell(
+                borderRadius: BorderRadius.circular(12),
+                onTap: () => _go(context, const EditUsernameScreen()),
+                child: Padding(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                  child: Text(name,
+                      style: const TextStyle(
+                          fontSize: 24,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.text)),
+                ),
+              ),
+            ),
+          ),
           const SizedBox(height: 12),
-          Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-            _pill('Philippines'),
-            _pill('Filipino · English'),
-          ]),
+          Wrap(
+              alignment: WrapAlignment.center,
+              runSpacing: 8,
+              children: [
+                ValueListenableBuilder<String>(
+                  valueListenable: ProfileState.location,
+                  builder: (context, loc, _) => _pill(loc,
+                      () => _go(context, const EditLocationScreen())),
+                ),
+                ValueListenableBuilder<List<String>>(
+                  valueListenable: ProfileState.languages,
+                  builder: (context, langs, _) => _pill(langs.join(' · '),
+                      () => _go(context, const EditLanguagesScreen())),
+                ),
+              ]),
           const SizedBox(height: 18),
           Row(children: [
             _stat('Friends'),
