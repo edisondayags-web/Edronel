@@ -9,6 +9,7 @@ import 'level_screen.dart';
 import 'messages_screen.dart';
 import 'edit_profile_screens.dart';
 import 'wallet.dart';
+import 'profile_photo.dart';
 
 class MeScreen extends StatelessWidget {
   const MeScreen({super.key});
@@ -142,16 +143,7 @@ class MeScreen extends StatelessWidget {
         padding: const EdgeInsets.only(bottom: 120),
         child: Column(children: [
           const SizedBox(height: 24),
-          Container(
-            width: 104,
-            height: 104,
-            decoration: const BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: LinearGradient(
-                    colors: [Color(0xFFFF5CA8), Color(0xFF7B2FF7)])),
-            child: const Icon(Icons.person_rounded,
-                size: 60, color: Colors.white),
-          ),
+          const ProfileAvatar(size: 104),
           const SizedBox(height: 14),
           ValueListenableBuilder<String>(
             valueListenable: ProfileState.username,
