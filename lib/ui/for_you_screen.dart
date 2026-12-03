@@ -114,7 +114,7 @@ Positioned.fill(child: DemoPhoto(c.name.hashCode.abs())),
                     fontSize: 24,
                     fontWeight: FontWeight.w700,
                     color: Colors.white)),
-            GestureDetector(onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const LiveScreen(userID: "user1", userName: "Host", liveID: "testlive", isHost: true))), child: Text("Live",
+            GestureDetector(onTap: () => showLiveChooser(context), child: Text("Live",
                 style: TextStyle(
                     fontSize: 17, color: Colors.white.withValues(alpha: 0.6)))),
             Text('Follow',

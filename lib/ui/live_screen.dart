@@ -29,3 +29,34 @@ class LiveScreen extends StatelessWidget {
     );
   }
 }
+
+void showLiveChooser(BuildContext context) {
+  final id = 'u${DateTime.now().millisecondsSinceEpoch % 100000}';
+  void open(bool host) {
+    Navigator.pop(context);
+    Navigator.push(
+        context,
+        MaterialPageRoute(
+            builder: (_) => LiveScreen(
+                userID: id,
+                userName: host ? 'Host' : 'Viewer',
+                liveID: 'testlive',
+                isHost: host)));
+  }
+
+  showModalBottomSheet(
+    context: context,
+    builder: (_) => SafeArea(
+      child: Column(mainAxisSize: MainAxisSize.min, children: [
+        ListTile(
+            leading: const Icon(Icons.videocam),
+            title: const Text('Go Live'),
+            onTap: () => open(true)),
+        ListTile(
+            leading: const Icon(Icons.visibility),
+            title: const Text('Watch'),
+            onTap: () => open(false)),
+      ]),
+    ),
+  );
+}
