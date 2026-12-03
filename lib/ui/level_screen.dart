@@ -1,47 +1,63 @@
 import 'package:flutter/material.dart';
 import 'theme.dart';
+import 'call_screen.dart';
+import 'messages_screen.dart';
+import 'tasks_screen.dart';
+import 'invitation_screen.dart';
 
 class LevelScreen extends StatelessWidget {
   const LevelScreen({super.key});
 
-  Widget _way(IconData icon, String title, String sub, String xp) => Container(
-        margin: const EdgeInsets.only(bottom: 12),
-        padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
-          color: Colors.white.withValues(alpha: 0.07),
-          borderRadius: BorderRadius.circular(20),
+  Widget _way(BuildContext context, IconData icon, String title, String sub,
+          String xp, Widget page) =>
+      Padding(
+        padding: const EdgeInsets.only(bottom: 12),
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            borderRadius: BorderRadius.circular(20),
+            onTap: () => Navigator.of(context)
+                .push(MaterialPageRoute(builder: (_) => page)),
+            child: Ink(
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.07),
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: Row(children: [
+                Container(
+                  width: 46,
+                  height: 46,
+                  decoration: BoxDecoration(
+                      color: AppColors.hot.withValues(alpha: 0.2),
+                      shape: BoxShape.circle),
+                  child: Icon(icon, color: AppColors.pink),
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(title,
+                            style: const TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.text)),
+                        const SizedBox(height: 3),
+                        Text(sub,
+                            style: const TextStyle(
+                                fontSize: 13, color: AppColors.muted)),
+                      ]),
+                ),
+                Text(xp,
+                    style: const TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w700,
+                        color: Color(0xFFFFC857))),
+              ]),
+            ),
+          ),
         ),
-        child: Row(children: [
-          Container(
-            width: 46,
-            height: 46,
-            decoration: BoxDecoration(
-                color: AppColors.hot.withValues(alpha: 0.2),
-                shape: BoxShape.circle),
-            child: Icon(icon, color: AppColors.pink),
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(title,
-                      style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.text)),
-                  const SizedBox(height: 3),
-                  Text(sub,
-                      style: const TextStyle(
-                          fontSize: 13, color: AppColors.muted)),
-                ]),
-          ),
-          Text(xp,
-              style: const TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w700,
-                  color: Color(0xFFFFC857))),
-        ]),
       );
 
   @override
@@ -97,14 +113,14 @@ class LevelScreen extends StatelessWidget {
                     fontWeight: FontWeight.w700,
                     color: AppColors.text)),
             const SizedBox(height: 12),
-            _way(Icons.chat_bubble_rounded, 'Send messages',
-                'Chat with new friends', '+5 XP'),
-            _way(Icons.call_rounded, 'Make a call', 'Voice or video call',
-                '+10 XP'),
-            _way(Icons.task_alt_rounded, 'Finish tasks',
-                'Complete your daily tasks', '+20 XP'),
-            _way(Icons.card_giftcard_rounded, 'Invite friends',
-                'Share your invitation', '+50 XP'),
+            _way(context, Icons.chat_bubble_rounded, 'Send messages',
+                'Chat with new friends', '+5 XP', const MessagesScreen()),
+            _way(context, Icons.call_rounded, 'Make a call',
+                'Voice or video call', '+10 XP', const CallScreen()),
+            _way(context, Icons.task_alt_rounded, 'Finish tasks',
+                'Complete your daily tasks', '+20 XP', const TasksScreen()),
+            _way(context, Icons.card_giftcard_rounded, 'Invite friends',
+                'Share your invitation', '+50 XP', const InvitationScreen()),
           ],
         ),
       ),
