@@ -1,3 +1,4 @@
+import "live_screen.dart";
 import 'package:flutter/material.dart';
 import 'theme.dart';
 
@@ -108,17 +109,15 @@ class ForYouScreen extends StatelessWidget {
       SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
-          child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+          child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, crossAxisAlignment: CrossAxisAlignment.end, children: [
             const Text('For You',
                 style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.w700,
                     color: Colors.white)),
-            const SizedBox(width: 20),
-            Text('Moments',
+            GestureDetector(onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const LiveScreen(userID: "user1", userName: "Host", liveID: "testlive", isHost: true))), child: Text("Live",
                 style: TextStyle(
-                    fontSize: 17, color: Colors.white.withValues(alpha: 0.6))),
-            const SizedBox(width: 20),
+                    fontSize: 17, color: Colors.white.withValues(alpha: 0.6)))),
             Text('Follow',
                 style: TextStyle(
                     fontSize: 17, color: Colors.white.withValues(alpha: 0.6))),
