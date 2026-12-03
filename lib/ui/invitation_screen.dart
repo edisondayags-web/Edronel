@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'theme.dart';
+import 'invitation_flow.dart';
 
 class InvitationScreen extends StatelessWidget {
   const InvitationScreen({super.key});
 
-  static const _code = 'EDR-5821';
+  void _go(BuildContext c, Widget p) =>
+      Navigator.of(c).push(MaterialPageRoute(builder: (_) => p));
 
-  Widget _stat(String value, String label, Color color) => Expanded(
+  Widget _stat(Widget value, String label) => Expanded(
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 18),
           decoration: BoxDecoration(
@@ -15,9 +17,7 @@ class InvitationScreen extends StatelessWidget {
             borderRadius: BorderRadius.circular(20),
           ),
           child: Column(children: [
-            Text(value,
-                style: TextStyle(
-                    fontSize: 26, fontWeight: FontWeight.w800, color: color)),
+            value,
             const SizedBox(height: 4),
             Text(label,
                 style:
@@ -26,39 +26,54 @@ class InvitationScreen extends StatelessWidget {
         ),
       );
 
-  Widget _step(int n, String title, String sub) => Padding(
-        padding: const EdgeInsets.only(bottom: 14),
-        child: Row(children: [
-          Container(
-            width: 36,
-            height: 36,
-            decoration: const BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: LinearGradient(
-                    colors: [Color(0xFFFF5CA8), Color(0xFF7B2FF7)])),
-            child: Center(
-              child: Text('$n',
-                  style: const TextStyle(
-                      fontWeight: FontWeight.w700, color: Colors.white)),
+  Widget _step(BuildContext context, int n, String title, String sub,
+          Widget page) =>
+      Padding(
+        padding: const EdgeInsets.only(bottom: 6),
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            borderRadius: BorderRadius.circular(16),
+            onTap: () => _go(context, page),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
+              child: Row(children: [
+                Container(
+                  width: 36,
+                  height: 36,
+                  decoration: const BoxDecoration(
+                      shape: BoxShape.circle,
+                      gradient: LinearGradient(
+                          colors: [Color(0xFFFF5CA8), Color(0xFF7B2FF7)])),
+                  child: Center(
+                    child: Text('$n',
+                        style: const TextStyle(
+                            fontWeight: FontWeight.w700,
+                            color: Colors.white)),
+                  ),
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(title,
+                            style: const TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.text)),
+                        const SizedBox(height: 2),
+                        Text(sub,
+                            style: const TextStyle(
+                                fontSize: 13, color: AppColors.muted)),
+                      ]),
+                ),
+                const Icon(Icons.chevron_right_rounded,
+                    color: AppColors.muted),
+              ]),
             ),
           ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(title,
-                      style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.text)),
-                  const SizedBox(height: 2),
-                  Text(sub,
-                      style: const TextStyle(
-                          fontSize: 13, color: AppColors.muted)),
-                ]),
-          ),
-        ]),
+        ),
       );
 
   @override
@@ -102,7 +117,7 @@ class InvitationScreen extends StatelessWidget {
                   child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        const Text(_code,
+                        const Text(InviteState.code,
                             style: TextStyle(
                                 fontSize: 24,
                                 letterSpacing: 2,
@@ -110,7 +125,9 @@ class InvitationScreen extends StatelessWidget {
                                 color: Colors.white)),
                         GestureDetector(
                           onTap: () {
-                            Clipboard.setData(const ClipboardData(text: _code));
+                            Clipboard.setData(
+                                const ClipboardData(text: InviteState.code));
+                            ScaffoldMessenger.of(context).hideCurrentSnackBar();
                             ScaffoldMessenger.of(context).showSnackBar(
                                 const SnackBar(
                                     content: Text('Code copied!')));
@@ -133,9 +150,27 @@ class InvitationScreen extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             Row(children: [
-              _stat('0', 'Invited', AppColors.pink),
+              _stat(
+                  ValueListenableBuilder<List<InvitedFriend>>(
+                    valueListenable: InviteState.friends,
+                    builder: (context, l, _) => Text('${l.length}',
+                        style: const TextStyle(
+                            fontSize: 26,
+                            fontWeight: FontWeight.w800,
+                            color: AppColors.pink)),
+                  ),
+                  'Invited'),
               const SizedBox(width: 12),
-              _stat('0', 'Beans earned', const Color(0xFFFFC857)),
+              _stat(
+                  ValueListenableBuilder<int>(
+                    valueListenable: InviteState.beansEarned,
+                    builder: (context, v, _) => Text('$v',
+                        style: const TextStyle(
+                            fontSize: 26,
+                            fontWeight: FontWeight.w800,
+                            color: Color(0xFFFFC857))),
+                  ),
+                  'Beans earned'),
             ]),
             const SizedBox(height: 22),
             const Text('How it works',
@@ -143,10 +178,13 @@ class InvitationScreen extends StatelessWidget {
                     fontSize: 18,
                     fontWeight: FontWeight.w700,
                     color: AppColors.text)),
-            const SizedBox(height: 14),
-            _step(1, 'Share your code', 'Send it to your friends'),
-            _step(2, 'Friend signs up', 'They enter your code'),
-            _step(3, 'Get rewards', 'You both get free beans'),
+            const SizedBox(height: 10),
+            _step(context, 1, 'Share your code', 'Send it to your friends',
+                const ShareCodeScreen()),
+            _step(context, 2, 'Friend signs up', 'They enter your code',
+                const EnterCodeScreen()),
+            _step(context, 3, 'Get rewards', 'You both get free beans',
+                const RewardsScreen()),
           ],
         ),
       ),
