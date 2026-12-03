@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'wallet.dart';
 
 class ChatMsg {
   final String text;
@@ -146,6 +147,16 @@ class _ChatScreenState extends State<ChatScreen> {
     });
   }
 
+  Future<void> _gift() async {
+    final g = await Navigator.of(context).push<Gift>(MaterialPageRoute(
+        builder: (_) => GiftShopScreen(
+            toName: widget.thread.name, online: widget.thread.online)));
+    if (g == null || !mounted) return;
+    setState(() => widget.thread.messages
+        .add(ChatMsg('🎁 Sent ${g.emoji} ${g.name}', nowLabel(), true)));
+    WidgetsBinding.instance.addPostFrameCallback((_) => _toBottom());
+  }
+
   @override
   Widget build(BuildContext context) {
     final t = widget.thread;
@@ -222,6 +233,18 @@ class _ChatScreenState extends State<ChatScreen> {
               ),
             ),
           ),
+          GestureDetector(
+            onTap: _gift,
+            child: Container(
+              width: 44,
+              height: 44,
+              decoration: const BoxDecoration(
+                  shape: BoxShape.circle, color: Color(0x33FFC857)),
+              child: const Icon(Icons.card_giftcard_rounded,
+                  color: Color(0xFFFFC857), size: 22),
+            ),
+          ),
+          const SizedBox(width: 8),
           GestureDetector(
             onTap: _send,
             child: Container(

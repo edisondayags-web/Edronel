@@ -8,6 +8,7 @@ import 'invitation_screen.dart';
 import 'level_screen.dart';
 import 'messages_screen.dart';
 import 'edit_profile_screens.dart';
+import 'wallet.dart';
 
 class MeScreen extends StatelessWidget {
   const MeScreen({super.key});
@@ -48,34 +49,45 @@ class MeScreen extends StatelessWidget {
         ]),
       );
 
-  Widget _wallet(String title, String value, Color bg, Color fg, IconData icon) =>
+  Widget _wallet(String title, ValueNotifier<int> n, Color bg, Color fg,
+          IconData icon, VoidCallback onTap) =>
       Expanded(
-        child: Container(
-          height: 100,
-          padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
-              color: bg, borderRadius: BorderRadius.circular(20)),
-          child: Row(children: [
-            Expanded(
-              child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(title,
-                        style: TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w600,
-                            color: fg)),
-                    const SizedBox(height: 6),
-                    Text(value,
-                        style: const TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.text)),
-                  ]),
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            borderRadius: BorderRadius.circular(20),
+            onTap: onTap,
+            child: Ink(
+              height: 100,
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                  color: bg, borderRadius: BorderRadius.circular(20)),
+              child: Row(children: [
+                Expanded(
+                  child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(title,
+                            style: TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w600,
+                                color: fg)),
+                        const SizedBox(height: 6),
+                        ValueListenableBuilder<int>(
+                          valueListenable: n,
+                          builder: (context, v, _) => Text(fmtNum(v),
+                              style: const TextStyle(
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColors.text)),
+                        ),
+                      ]),
+                ),
+                Icon(icon, size: 30, color: fg),
+              ]),
             ),
-            Icon(icon, size: 30, color: fg),
-          ]),
+          ),
         ),
       );
 
@@ -186,11 +198,13 @@ class MeScreen extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Row(children: [
-              _wallet('My Diamonds', '0', const Color(0x33B620E0),
-                  const Color(0xFFD9A6FF), Icons.diamond_outlined),
+              _wallet('My Diamonds', Wallet.diamonds, const Color(0x33B620E0),
+                  const Color(0xFFD9A6FF), Icons.diamond_outlined,
+                  () => _go(context, const BuyDiamondsScreen())),
               const SizedBox(width: 12),
-              _wallet('My Beans', '1,000', const Color(0x33FFB020),
-                  const Color(0xFFFFC857), Icons.circle_outlined),
+              _wallet('My Beans', Wallet.beans, const Color(0x33FFB020),
+                  const Color(0xFFFFC857), Icons.circle_outlined,
+                  () => _go(context, const ConvertScreen())),
             ]),
           ),
           const SizedBox(height: 10),

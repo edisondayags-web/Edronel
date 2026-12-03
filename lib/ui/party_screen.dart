@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'theme.dart';
+import 'live_room_screen.dart';
 
 class _Room {
   final String name, lang, lv;
@@ -115,7 +116,15 @@ class PartyScreen extends StatelessWidget {
                 mainAxisSpacing: 12,
                 crossAxisSpacing: 12,
                 childAspectRatio: 0.78),
-            itemBuilder: (_, i) => _card(_rooms[i]),
+            itemBuilder: (ctx, i) => GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => Navigator.of(ctx).push(MaterialPageRoute(
+                  builder: (_) => LiveRoomScreen(
+                      name: _rooms[i].name,
+                      viewers: _rooms[i].viewers,
+                      colors: _rooms[i].colors))),
+              child: _card(_rooms[i]),
+            ),
           ),
         ),
         SliverToBoxAdapter(
