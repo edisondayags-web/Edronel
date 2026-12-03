@@ -1,3 +1,4 @@
+import "demo_photo.dart";
 import 'package:flutter/material.dart';
 import 'theme.dart';
 
@@ -90,9 +91,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
               ),
             ),
             child: Stack(children: [
-              const Center(
-                  child: Icon(Icons.person_rounded,
-                      size: 64, color: Color(0x55FFFFFF))),
+Positioned.fill(child: ClipRRect(borderRadius: BorderRadius.circular(20), child: DemoPhoto(p.name.hashCode.abs()))),
               Positioned(
                 left: 8,
                 right: 8,

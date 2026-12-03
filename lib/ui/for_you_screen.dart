@@ -1,3 +1,4 @@
+import "demo_photo.dart";
 import "live_screen.dart";
 import 'package:flutter/material.dart';
 import 'theme.dart';
@@ -47,9 +48,7 @@ class ForYouScreen extends StatelessWidget {
                 end: Alignment.bottomCenter,
                 colors: c.colors)),
         child: Stack(children: [
-          Center(
-              child: Icon(Icons.person_rounded,
-                  size: 160, color: Colors.white.withValues(alpha: 0.2))),
+Positioned.fill(child: DemoPhoto(c.name.hashCode.abs())),
           Positioned(
             right: 16,
             bottom: 200,

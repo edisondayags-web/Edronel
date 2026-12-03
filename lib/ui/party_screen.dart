@@ -1,3 +1,4 @@
+import "demo_photo.dart";
 import 'package:flutter/material.dart';
 import 'theme.dart';
 import 'live_room_screen.dart';
@@ -51,9 +52,7 @@ class PartyScreen extends StatelessWidget {
                   end: Alignment.bottomRight,
                   colors: r.colors)),
           child: Stack(children: [
-            Center(
-                child: Icon(Icons.celebration_outlined,
-                    size: 56, color: Colors.white.withValues(alpha: 0.35))),
+Positioned.fill(child: Opacity(opacity: 0.6, child: ClipRRect(borderRadius: BorderRadius.circular(24), child: DemoPhoto(r.name.hashCode.abs())))), const Positioned(top: 10, left: 10, child: LiveBadge()),
             Positioned(
               top: 10,
               right: 10,
@@ -85,7 +84,7 @@ class PartyScreen extends StatelessWidget {
                         fontWeight: FontWeight.w600,
                         color: Colors.white)),
                 const SizedBox(height: 6),
-                Row(children: [_chip('PHL'), _chip(r.lang), _chip(r.lv)]),
+                Wrap(spacing: 6, children: [_chip('PHL'), _chip(r.lang), _chip(r.lv)]),
               ]),
             ),
           ]),

@@ -23,9 +23,9 @@ Future<void> showRandomChat(BuildContext context) {
               children: [
                 for (var i = 0; i < 5; i++)
                   Container(
-                    margin: const EdgeInsets.symmetric(horizontal: 3),
-                    width: i == 2 ? 80 : 56,
-                    height: i == 2 ? 80 : 56,
+                    margin: const EdgeInsets.symmetric(horizontal: 2),
+                    width: i == 2 ? 60 : 40,
+                    height: i == 2 ? 60 : 40,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       gradient: const LinearGradient(
@@ -33,7 +33,7 @@ Future<void> showRandomChat(BuildContext context) {
                       border: Border.all(color: AppColors.pink, width: 2),
                     ),
                     child: Icon(Icons.person_rounded,
-                        color: Colors.white70, size: i == 2 ? 44 : 30),
+                        color: Colors.white70, size: i == 2 ? 34 : 22),
                   ),
               ],
             ),
