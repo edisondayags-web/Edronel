@@ -1,106 +1,123 @@
 import 'package:flutter/material.dart';
-import 'theme.dart';
+import 'chat_screen.dart';
 
-class _Chat {
-  final String name, last, time;
-  final int unread;
-  final List<Color> colors;
-  const _Chat(this.name, this.last, this.time, this.unread, this.colors);
-}
+final List<ChatThread> mockThreads = [
+  ChatThread(
+    name: 'Edronel Team',
+    colors: const [Color(0xFFFF5FA2), Color(0xFF7B3FF2)],
+    unread: 1,
+    messages: [ChatMsg('Welcome to Edronel! 💜', 'Now', false)],
+  ),
+  ChatThread(
+    name: 'Maria',
+    colors: const [Color(0xFFFFB02E), Color(0xFFFF5FA2)],
+    unread: 1,
+    messages: [
+      ChatMsg('Hi! Kumusta ka?', '9:40 PM', false),
+      ChatMsg('Okay lang ako! Ikaw kamusta?', '9:41 PM', true),
+      ChatMsg('Mabuti naman! May free ka ba mamaya?', '9:41 PM', false),
+      ChatMsg('Meron ako around 7pm, pwede magkape tayo?', '9:42 PM', true),
+    ],
+  ),
+  ChatThread(
+    name: 'Jenny',
+    colors: const [Color(0xFF7B3FF2), Color(0xFF2EC4FF)],
+    unread: 1,
+    messages: [ChatMsg('Online ka pa ba?', 'Yesterday', false)],
+  ),
+];
 
-class MessagesScreen extends StatelessWidget {
+class MessagesScreen extends StatefulWidget {
   const MessagesScreen({super.key});
 
-  static const _chats = [
-    _Chat('Edronel Team', 'Welcome to Edronel! 💜', 'Now', 1,
-        [Color(0xFFFF5CA8), Color(0xFF7B2FF7)]),
-    _Chat('Maria', 'Hi! Kumusta ka?', '9:40 PM', 1,
-        [Color(0xFFFFB020), Color(0xFFFF5CA8)]),
-    _Chat('Jenny', 'Online ka pa ba?', 'Yesterday', 1,
-        [Color(0xFF7B2FF7), Color(0xFF29B6F6)]),
-  ];
+  @override
+  State<MessagesScreen> createState() => _MessagesScreenState();
+}
 
-  Widget _tile(_Chat c) => Container(
-        padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
-          color: Colors.white.withValues(alpha: 0.07),
-          borderRadius: BorderRadius.circular(20),
-        ),
-        child: Row(children: [
-          Container(
-            width: 54,
-            height: 54,
-            decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: LinearGradient(colors: c.colors)),
-            child: Center(
-              child: Text(c.name[0],
-                  style: const TextStyle(
-                      fontSize: 22,
-                      fontWeight: FontWeight.w700,
-                      color: Colors.white)),
-            ),
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(c.name,
-                      style: const TextStyle(
-                          fontSize: 17,
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.text)),
-                  const SizedBox(height: 4),
-                  Text(c.last,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                          fontSize: 14, color: AppColors.muted)),
-                ]),
-          ),
-          const SizedBox(width: 8),
-          Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-            Text(c.time,
-                style:
-                    const TextStyle(fontSize: 12, color: AppColors.muted)),
-            const SizedBox(height: 8),
-            if (c.unread > 0)
-              Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                decoration: BoxDecoration(
-                    color: const Color(0xFFFF4D6A),
-                    borderRadius: BorderRadius.circular(10)),
-                child: Text('${c.unread}',
-                    style: const TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                        color: Colors.white)),
-              ),
-          ]),
-        ]),
-      );
-
+class _MessagesScreenState extends State<MessagesScreen> {
   @override
   Widget build(BuildContext context) {
-    return AppBackdrop(
-      child: Scaffold(
-        backgroundColor: Colors.transparent,
-        appBar: AppBar(
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-          title: const Text('Messages',
-              style: TextStyle(
-                  fontWeight: FontWeight.w700, color: AppColors.text)),
-        ),
-        body: ListView.separated(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-          itemCount: _chats.length,
-          separatorBuilder: (_, __) => const SizedBox(height: 12),
-          itemBuilder: (_, i) => _tile(_chats[i]),
+    return Scaffold(
+      body: AppBg(
+        child: SafeArea(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(8, 8, 16, 8),
+              child: Row(children: [
+                IconButton(
+                  icon: const Icon(Icons.arrow_back, color: Colors.white),
+                  onPressed: () => Navigator.pop(context),
+                ),
+                const SizedBox(width: 8),
+                const Text('Messages',
+                    style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 28,
+                        fontWeight: FontWeight.bold)),
+              ]),
+            ),
+            Expanded(
+              child: ListView.builder(
+                padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+                itemCount: mockThreads.length,
+                itemBuilder: (_, i) => _tile(mockThreads[i]),
+              ),
+            ),
+          ]),
         ),
       ),
     );
   }
+
+  Widget _tile(ChatThread t) => GestureDetector(
+        onTap: () async {
+          setState(() => t.unread = 0);
+          await Navigator.push(
+              context, MaterialPageRoute(builder: (_) => ChatScreen(thread: t)));
+          if (mounted) setState(() {});
+        },
+        child: Container(
+          margin: const EdgeInsets.only(bottom: 12),
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: const Color.fromRGBO(255, 255, 255, 0.10),
+            borderRadius: BorderRadius.circular(28),
+          ),
+          child: Row(children: [
+            Avatar(name: t.name, colors: t.colors, size: 72),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(t.name,
+                    style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 22,
+                        fontWeight: FontWeight.bold)),
+                const SizedBox(height: 6),
+                Text(t.last,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(color: Color(0xFFC3A6FF), fontSize: 17)),
+              ]),
+            ),
+            const SizedBox(width: 8),
+            Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
+              Text(t.time,
+                  style: const TextStyle(color: Color(0xFFC3A6FF), fontSize: 15)),
+              const SizedBox(height: 10),
+              if (t.unread > 0)
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFFF4D6D),
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: Text('${t.unread}',
+                      style: const TextStyle(
+                          color: Colors.white, fontWeight: FontWeight.bold)),
+                ),
+            ]),
+          ]),
+        ),
+      );
 }
