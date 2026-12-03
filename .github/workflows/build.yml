@@ -25,6 +25,7 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
+      - run: grep -rl "jcenter()" ~/.pub-cache/hosted/pub.dev/zego*/android 2>/dev/null | xargs -r sed -i "s/jcenter()/mavenCentral()/g"
       - run: flutter pub add --dev flutter_launcher_icons
       - run: dart run flutter_launcher_icons -f flutter_launcher_icons.yaml
       - run: flutter build apk --debug --target-platform android-arm64
