@@ -1,13 +1,14 @@
+import "live_gifts.dart";
 import 'package:flutter/material.dart';
 import 'package:zego_uikit_prebuilt_live_streaming/zego_uikit_prebuilt_live_streaming.dart';
 import '../zego_config.dart';
 
-class LiveScreen extends StatelessWidget {
+class RawLive extends StatelessWidget {
   final String userID;
   final String userName;
   final String liveID;
   final bool isHost;
-  const LiveScreen({
+  const RawLive({
     super.key,
     required this.userID,
     required this.userName,
